@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2 — 2026-12-02
+
+维护版，规则 34 → 35。24h 精确 `isError` 统计（5 会话 / 6,338 次调用 / 132 次错误，2.08%）里发现 `web fetch failed: TypeError: fetch failed` **4 次 / 2 会话**；旧匹配会把它判成「首次启动崩溃」，修复方向是错的。
+
+- 新增 `web-fetch-failed`：web_fetch/fetch 拿不到网页时，先查 DNS 是否被 hosts 指到 127.0.0.1；GitHub 域名改用 gh-api.mjs（公共 DNS + 固定 IP）或 ego_http；不要先改 hosts。
+- 本机实测：`gh-api.mjs` 与 `ego_http` 均可绕过 hosts；`diagnose("Error: web fetch failed: TypeError: fetch failed")` 现在命中新规则（confidence 99），不再误判为启动崩溃。
+
+验证：`node --test` 5/5；smoke 35 条规则 / 36 段真实报错 / 5 段无关文本 / 工具形状全部通过；隔离 profile 启动无激活错误。已发布 tag `v0.1.2` + Release。
+
 ## 0.1.1 — 2026-11-21（晚）
 
 维护版，规则 32 → 34，新增两条当天真实复现的错误：

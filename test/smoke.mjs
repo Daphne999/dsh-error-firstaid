@@ -61,6 +61,7 @@ const CASES = [
   ['Error: Error: version_conflict: stale version 3 (current 4); re-read the task and retry once', 'taskboard-version-conflict'],
   ['Error: cannot read "D:\\x\\a.jpg": the .jpg extension declares image/jpeg, but the bytes use a different image format; rename the file to match its actual format if it is PNG/JPEG/WebP/GIF', 'image-extension-mismatch'],
   ['Error: old_string was not found in "D:\\x\\a.txt"', 'edit-old-string-missing'],
+  ['Error: web fetch failed: TypeError: fetch failed', 'web-fetch-failed'],
 ];
 
 for (const [text, want] of CASES) {

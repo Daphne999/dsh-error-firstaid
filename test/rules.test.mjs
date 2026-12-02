@@ -1,7 +1,7 @@
 /**
  * node:test suite — runs under `node --test`.
  *
- * The scenario smoke (`test/smoke.mjs`) covers the full 33-case table end to end;
+ * The scenario smoke (`test/smoke.mjs`) covers the full 36-case table end to end;
  * this suite pins the contract that must not regress: rule-table shape, the new
  * evidence-based rules, the honest-unknown path, and the tool output envelope.
  */
@@ -35,6 +35,7 @@ test('new evidence-based rules match real error strings', () => {
     ['Error: Error: version_conflict: stale version 3 (current 4); re-read the task and retry once', 'taskboard-version-conflict'],
     ['Error: cannot read "D:\\x\\a.jpg": the .jpg extension declares image/jpeg, but the bytes use a different image format; rename the file to match its actual format', 'image-extension-mismatch'],
     ['Error: old_string was not found in "D:\\x\\a.txt"', 'edit-old-string-missing'],
+    ['Error: web fetch failed: TypeError: fetch failed', 'web-fetch-failed'],
   ];
   for (const [text, want] of cases) {
     const r = diagnose(text);
